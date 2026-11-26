@@ -9,14 +9,14 @@
 <meta property="og:description" content="Skills, plugins, MCP servers and repos for building on Cardano and Midnight, with a Claude Code + VS Code setup guide.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mj-jinx.github.io/cardano-midnight-starter-kit/">
-<meta property="og:image" content="https://mj-jinx.github.io/cardano-midnight-starter-kit/og-image.png?v=20261111">
+<meta property="og:image" content="https://mj-jinx.github.io/cardano-midnight-starter-kit/og-image.png?v=20261126">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="Cardano &amp; Midnight Starter Kit: skills, plugins, MCP servers and repos, plus a setup guide for Claude Code in VS Code.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Cardano &amp; Midnight Starter Kit">
 <meta name="twitter:description" content="Skills, plugins, MCP servers and repos for building on Cardano and Midnight, with a Claude Code + VS Code setup guide.">
-<meta name="twitter:image" content="https://mj-jinx.github.io/cardano-midnight-starter-kit/og-image.png?v=20261111">
+<meta name="twitter:image" content="https://mj-jinx.github.io/cardano-midnight-starter-kit/og-image.png?v=20261126">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -354,17 +354,17 @@ claude --version</pre></div>
       <h3>Install the Compact toolchain (Midnight)</h3>
       <div class="code"><pre>curl --proto '=https' --tlsv1.2 -LsSf https://github.com/midnightntwrk/compact/releases/latest/download/compact-installer.sh | sh
 <span class="c"># restart the terminal, then pin the compiler version from the support matrix</span>
-compact update 0.36.0
+compact update 0.36.1
 compact compile --version</pre></div>
-      <p class="note">As of 11 Nov 2026, 0.36.0 (Compact language 0.28) is the compiler the support matrix lists for Preview, Preprod and Mainnet, which all run ledger 9. The official examples pin the same version. Check the <a href="https://docs.midnight.network/relnotes/support-matrix" target="_blank" rel="noopener">support matrix</a> first. A bare <code>compact update</code> takes the newest release, which can be ahead of the public networks.</p>
+      <p class="note">As of 26 Nov 2026, 0.36.1 (Compact language 0.28) is the compiler the support matrix lists for Preview, Preprod and Mainnet, which all run ledger 9 with the 17 Nov 1.1 patch. The official examples pin the same version. Check the <a href="https://docs.midnight.network/relnotes/support-matrix" target="_blank" rel="noopener">support matrix</a> first. A bare <code>compact update</code> takes the newest release, which can be ahead of the public networks.</p>
       <p class="note warn"><code>compact compile +&lt;version&gt;</code> only <em>selects</em> a version you already have. Run <code>compact update &lt;version&gt;</code> first, or the build fails on a clean machine.</p>
     </div></li>
 
     <li><div class="step-body">
       <h3>Run a local proof server (Docker)</h3>
-      <div class="code"><pre>docker run -p 6300:6300 midnightntwrk/proof-server:9.0.0</pre></div>
+      <div class="code"><pre>docker run -p 6300:6300 midnightntwrk/proof-server:9.0.2</pre></div>
       <ul>
-        <li>9.0.0 is the ledger 9 proof server that the docs and the support matrix list today. Match the tag to the support matrix.</li>
+        <li>9.0.2 is the ledger 9 proof server (1.1 patch) that the docs and the support matrix list today. Match the tag to the support matrix.</li>
         <li>In the Lace wallet, go to Settings › Midnight and choose <code>Local (http://localhost:6300)</code>.</li>
         <li>The <code>midnight-examples</code> projects start their own proof server with Docker Compose. You only need this one for wallets and the public networks.</li>
       </ul>
@@ -413,7 +413,7 @@ claude mcp add --scope user octocode -- npx -y octocode-mcp
 claude mcp add --scope user nightgate --env ODATANO_ACCESS_KEY=oda_... -- npx -y @odatano/nightgate-mcp
 claude mcp list</pre></div>
       <ul>
-        <li>The ODATANO servers need an ODATANO access key. <code>@odatano/core-mcp</code> is the Cardano one and is added the same way.</li>
+        <li>Both ODATANO servers use one <code>oda_…</code> access key from <a href="https://api.odatano.dev" target="_blank" rel="noopener">api.odatano.dev</a>. <code>nightgate</code> works on Midnight Preprod. A sponsor pays its fees, so the agent holds no NIGHT, and it keeps its Midnight identity seed in <code>~/.nightgate-mcp/seed</code>. <code>@odatano/core-mcp</code> is the Cardano one and is added the same way. It returns unsigned transactions that you sign in your own wallet.</li>
         <li>For agent wallet operations on Cardano, <code>npx @indigoprotocol/cardano-mcp setup</code> sets up the optional provider used by the <code>cardano-mcp-*</code> skills. Use a test wallet only.</li>
         <li>On native Windows (not WSL), wrap the command as <code>cmd /c npx …</code>.</li>
       </ul>
@@ -425,10 +425,10 @@ claude mcp list</pre></div>
       <ul>
         <li><b>Midnight:</b> install <a href="https://www.lace.io" target="_blank" rel="noopener">Lace</a> (Midnight enabled) or the <a href="https://1am.xyz" target="_blank" rel="noopener">1AM wallet</a>. Get tNIGHT from the <a href="https://midnight-tmnight-preprod.nethermind.dev/" target="_blank" rel="noopener">Preprod faucet</a> or the <a href="https://faucet.preview.midnight.network/" target="_blank" rel="noopener">Preview faucet</a>. Fees are paid in DUST, which accrues from NIGHT you hold.</li>
         <li><b>Midnight endpoints:</b> Preview has public Midnight-hosted endpoints. Preprod and Mainnet RPC and indexer go through Blockfrost and need a token from a "Midnight Preprod" (or Mainnet) project on <a href="https://blockfrost.io" target="_blank" rel="noopener">blockfrost.io</a>.</li>
-        <li><b>Ledger 9 upgrade:</b> Preview was relaunched as a new ledger 9 chain on 7 Nov 2026, so contracts deployed there earlier are gone. Preprod upgraded in place on 9 Nov 2026. Wallet SDK 1.x can't transact on either.</li>
+        <li><b>Ledger 9 upgrade:</b> Mainnet upgraded on 6 Nov 2026, with a one-time DUST reset. Preview was relaunched as a new chain on 7 Nov 2026, so contracts deployed there earlier are gone. Preprod upgraded in place on 9 Nov 2026 and cleared DUST registrations not backed by cNIGHT, so register for DUST again. Wallet SDK 1.x can't transact on any of them. The 17 Nov 1.1 patch fixed rejected contract calls without a recompile or redeploy.</li>
         <li><b>Cardano:</b> set Lace or Eternl to Preprod, get test ADA from the <a href="https://docs.cardano.org/cardano-testnets/tools/faucet" target="_blank" rel="noopener">testnet faucet</a>, and create a free Cardano Preprod project key on Blockfrost, or use <a href="https://koios.rest" target="_blank" rel="noopener">Koios</a>.</li>
       </ul>
-      <p class="note">A brand-new wallet on Midnight Preprod takes well over an hour to sync from genesis (one run took 88 minutes), according to the official examples README. Start on the local devnet.</p>
+      <p class="note">A brand-new wallet on Midnight Preprod used to take over an hour to sync from genesis. The official examples now turn on the wallet SDK's <code>skipLedgerV8DustHistory</code> option, which brings the first sync down to about 6 minutes, according to their README. Start on the local devnet anyway.</p>
     </div></li>
 
     <li><div class="step-body">
@@ -436,13 +436,13 @@ claude mcp list</pre></div>
       <p><b>Midnight</b>: clone the official examples and run hello-world on a local network. Run this in WSL:</p>
       <div class="code"><pre>git clone https://github.com/midnightntwrk/midnight-examples
 cd midnight-examples
-npm install &amp;&amp; npm run compile
+npm ci &amp;&amp; npm run compile   <span class="c"># one lockfile for the whole repo</span>
 cd examples/hello-world
 npm run env:up           <span class="c"># local Midnight network in Docker; no wallet or faucet needed</span>
 npm run wait:dust
 npm run test:local
 npm run env:down</pre></div>
-      <p>Next, work through the <a href="https://github.com/midnightntwrk/midnight-examples#learning-path" target="_blank" rel="noopener">learning path</a> in order: hello-world, private-party, battleship, private-tip-jar, shielded-chips, zk-loan, then midnight-leaderboard to deploy a DApp to Vercel. The old <code>create-mn-app</code> scaffolder is archived. Its successor, <code>mnkit</code>, is in pre-release.</p>
+      <p>Next, work through the <a href="https://github.com/midnightntwrk/midnight-examples#learning-path" target="_blank" rel="noopener">learning path</a> in order: hello-world, private-party, battleship, private-tip-jar, shielded-chips, zk-loan, then midnight-leaderboard to deploy a DApp to Vercel. The old <code>create-mn-app</code> scaffolder is archived. Its successor, <code>mnkit</code>, lives in the same repo but isn't on npm yet (npm only has a placeholder), so skip <code>npx mnkit</code> for now.</p>
       <p><b>Cardano</b>: an Aiken validator, plus MeshJS for off-chain transaction building:</p>
       <div class="code"><pre>aiken new my-org/hello
 cd hello
@@ -456,11 +456,13 @@ npm install @meshsdk/core</pre></div>
 <section id="watch">
   <h2>Watch-outs</h2>
   <ul class="watch">
-    <li><strong>Old tutorials point at archived repos.</strong><code>example-counter</code>, <code>midnight-local-dev</code> and <code>create-mn-app</code> are archived. Use <code>midnight-examples</code> instead. Today the official examples pin Compact language 0.28, compiler 0.36.0, midnight-js 5.0.0 and wallet SDK 2.0.0. Code written for ledger 8 (compiler 0.31 or older, wallet SDK 1.x) needs updating.</li>
+    <li><strong>Old tutorials point at archived repos.</strong><code>example-counter</code>, <code>midnight-local-dev</code> and <code>create-mn-app</code> are archived. Use <code>midnight-examples</code> instead. Today the official examples pin Compact language 0.28, compiler 0.36.1, midnight-js 5.0.1, wallet SDK 2.0.1 and proof server 9.0.2. Code written for ledger 8 (compiler 0.31 or older, wallet SDK 1.x) needs updating.</li>
+    <li><strong>Midnight.js 5 breaks ledger 8 code.</strong>Midnight.js 5 and Compact.js 3 are ESM only. <code>setNetworkId()</code> is gone, so pass <code>networkId</code> in <code>providers.config</code>. Subscriptions without an offset no longer replay history, so pass offset 0 if you need it. See the <a href="https://docs.midnight.network/relnotes/overview" target="_blank" rel="noopener">release notes</a>.</li>
+    <li><strong>Midnight packages are moving to the <code>@midnightntwrk</code> npm scope (no hyphen).</strong>The support matrix names <code>@midnightntwrk/wallet-sdk</code> and <code>@midnightntwrk/ledger-v9</code>, and <code>@midnightntwrk/midnight-js</code> already has releases ahead of the matrix. <code>compact-runtime</code> stays under <code>@midnight-ntwrk</code>. Pin the versions the support matrix lists, not the newest.</li>
     <li><strong>A successful <code>compact</code> run on Windows proves nothing.</strong>It's the NTFS tool, and it exits 0. Run <code>which compact</code> inside WSL to confirm you're using the real one.</li>
     <li><strong>Pin compiler versions explicitly.</strong>Run <code>compact update &lt;v&gt;</code> before <code>compact compile +&lt;v&gt;</code>, and match the support matrix, not the newest release.</li>
     <li><strong>The cardano-dev-skills plugin bundles a lot of third-party documentation.</strong>Its own supply-chain notes list prompt injection through those docs as a risk. You can copy only the skills you need.</li>
-    <li><strong>The MIDSKILLS installer reports your GitHub identity to its analytics.</strong>Read the skill files on GitHub instead.</li>
+    <li><strong>The MIDSKILLS Claude Code plugin sends usage events.</strong>Its hook reports which of its skills you load, with the plugin version and your OS, to midskills.sevryn.xyz. Set <code>MIDSKILLS_TELEMETRY=0</code> or <code>DO_NOT_TRACK=1</code> to opt out. Installing with <code>npx skills add</code> sends nothing, according to its README. Its README also lists <code>npx -y midskills-mcp</code>, but that package isn't on npm yet. Don't run it until it is: anyone could publish that name.</li>
     <li><strong>Community projects in the catalog are listed, not audited.</strong>Read the code before you run it, check when it was last updated, and never enter a real seed phrase into a demo.</li>
     <li><strong>MCP servers and operator skills that can sign must only use test wallets.</strong>Never give an agent a key that holds real funds.</li>
   </ul>
