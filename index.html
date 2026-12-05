@@ -9,14 +9,14 @@
 <meta property="og:description" content="Skills, plugins, MCP servers and repos for building on Cardano and Midnight, with a Claude Code + VS Code setup guide.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mj-jinx.github.io/cardano-midnight-starter-kit/">
-<meta property="og:image" content="https://mj-jinx.github.io/cardano-midnight-starter-kit/og-image.png?v=20261126">
+<meta property="og:image" content="https://mj-jinx.github.io/cardano-midnight-starter-kit/og-image.png?v=20261205">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="Cardano &amp; Midnight Starter Kit: skills, plugins, MCP servers and repos, plus a setup guide for Claude Code in VS Code.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Cardano &amp; Midnight Starter Kit">
 <meta name="twitter:description" content="Skills, plugins, MCP servers and repos for building on Cardano and Midnight, with a Claude Code + VS Code setup guide.">
-<meta name="twitter:image" content="https://mj-jinx.github.io/cardano-midnight-starter-kit/og-image.png?v=20261126">
+<meta name="twitter:image" content="https://mj-jinx.github.io/cardano-midnight-starter-kit/og-image.png?v=20261205">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -344,7 +344,7 @@ code .</pre></div>
       <h3>Install Node 22 and the Claude Code CLI inside WSL</h3>
       <p>Install <a href="https://github.com/nvm-sh/nvm" target="_blank" rel="noopener">nvm</a> using the install line from its README, then:</p>
       <div class="code"><pre>nvm install 22
-npm install -g npm@11    <span class="c"># the official examples need npm 11.10 or newer</span>
+npm install -g npm@11    <span class="c"># the official examples need npm 11.17 or newer</span>
 curl -fsSL https://claude.ai/install.sh | bash
 claude --version</pre></div>
       <p class="note">Install guide: <a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener">code.claude.com/docs/en/setup</a>.</p>
@@ -354,9 +354,9 @@ claude --version</pre></div>
       <h3>Install the Compact toolchain (Midnight)</h3>
       <div class="code"><pre>curl --proto '=https' --tlsv1.2 -LsSf https://github.com/midnightntwrk/compact/releases/latest/download/compact-installer.sh | sh
 <span class="c"># restart the terminal, then pin the compiler version from the support matrix</span>
-compact update 0.36.1
+compact update 0.37.0
 compact compile --version</pre></div>
-      <p class="note">As of 26 Nov 2026, 0.36.1 (Compact language 0.28) is the compiler the support matrix lists for Preview, Preprod and Mainnet, which all run ledger 9 with the 17 Nov 1.1 patch. The official examples pin the same version. Check the <a href="https://docs.midnight.network/relnotes/support-matrix" target="_blank" rel="noopener">support matrix</a> first. A bare <code>compact update</code> takes the newest release, which can be ahead of the public networks.</p>
+      <p class="note">As of 5 Dec 2026, 0.37.0 (Compact language 0.29) is the compiler the support matrix lists for Preview, Preprod and Mainnet, which all run ledger 9. The matrix moved to it on 4 Dec 2026, together with Midnight.js 6.0.0 and Compact runtime 0.22.0, and the official examples pin the same set. If you already build with 0.36.x, read the <a href="#watch">watch-outs</a> before you switch. Check the <a href="https://docs.midnight.network/relnotes/support-matrix" target="_blank" rel="noopener">support matrix</a> first. A bare <code>compact update</code> takes the newest release, which can be ahead of the public networks.</p>
       <p class="note warn"><code>compact compile +&lt;version&gt;</code> only <em>selects</em> a version you already have. Run <code>compact update &lt;version&gt;</code> first, or the build fails on a clean machine.</p>
     </div></li>
 
@@ -364,7 +364,7 @@ compact compile --version</pre></div>
       <h3>Run a local proof server (Docker)</h3>
       <div class="code"><pre>docker run -p 6300:6300 midnightntwrk/proof-server:9.0.2</pre></div>
       <ul>
-        <li>9.0.2 is the ledger 9 proof server (1.1 patch) that the docs and the support matrix list today. Match the tag to the support matrix.</li>
+        <li>9.0.2 is the ledger 9 proof server (1.1 patch) that the docs and the support matrix list today. It didn't change with compiler 0.37.0. Match the tag to the support matrix.</li>
         <li>In the Lace wallet, go to Settings › Midnight and choose <code>Local (http://localhost:6300)</code>.</li>
         <li>The <code>midnight-examples</code> projects start their own proof server with Docker Compose. You only need this one for wallets and the public networks.</li>
       </ul>
@@ -442,7 +442,7 @@ npm run env:up           <span class="c"># local Midnight network in Docker; no 
 npm run wait:dust
 npm run test:local
 npm run env:down</pre></div>
-      <p>Next, work through the <a href="https://github.com/midnightntwrk/midnight-examples#learning-path" target="_blank" rel="noopener">learning path</a> in order: hello-world, private-party, battleship, private-tip-jar, shielded-chips, zk-loan, then midnight-leaderboard to deploy a DApp to Vercel. The old <code>create-mn-app</code> scaffolder is archived. Its successor, <code>mnkit</code>, lives in the same repo but isn't on npm yet (npm only has a placeholder), so skip <code>npx mnkit</code> for now.</p>
+      <p>Next, work through the <a href="https://github.com/midnightntwrk/midnight-examples#learning-path" target="_blank" rel="noopener">learning path</a> in order: hello-world, private-party, battleship, private-tip-jar, shielded-chips, zk-loan, then leaderboard to deploy a browser DApp to Vercel. The old <code>create-mn-app</code> scaffolder is archived. Its successor, <code>mnkit</code>, lives in the same repo. npm has release candidates on the <code>next</code> tag (0.2.0-rc.3 on 5 Dec 2026), but a plain <code>npx mnkit</code> still gets a placeholder, so wait for the first full release.</p>
       <p><b>Cardano</b>: an Aiken validator, plus MeshJS for off-chain transaction building:</p>
       <div class="code"><pre>aiken new my-org/hello
 cd hello
@@ -456,11 +456,14 @@ npm install @meshsdk/core</pre></div>
 <section id="watch">
   <h2>Watch-outs</h2>
   <ul class="watch">
-    <li><strong>Old tutorials point at archived repos.</strong><code>example-counter</code>, <code>midnight-local-dev</code> and <code>create-mn-app</code> are archived. Use <code>midnight-examples</code> instead. Today the official examples pin Compact language 0.28, compiler 0.36.1, midnight-js 5.0.1, wallet SDK 2.0.1 and proof server 9.0.2. Code written for ledger 8 (compiler 0.31 or older, wallet SDK 1.x) needs updating.</li>
-    <li><strong>Midnight.js 5 breaks ledger 8 code.</strong>Midnight.js 5 and Compact.js 3 are ESM only. <code>setNetworkId()</code> is gone, so pass <code>networkId</code> in <code>providers.config</code>. Subscriptions without an offset no longer replay history, so pass offset 0 if you need it. See the <a href="https://docs.midnight.network/relnotes/overview" target="_blank" rel="noopener">release notes</a>.</li>
-    <li><strong>Midnight packages are moving to the <code>@midnightntwrk</code> npm scope (no hyphen).</strong>The support matrix names <code>@midnightntwrk/wallet-sdk</code> and <code>@midnightntwrk/ledger-v9</code>, and <code>@midnightntwrk/midnight-js</code> already has releases ahead of the matrix. <code>compact-runtime</code> stays under <code>@midnight-ntwrk</code>. Pin the versions the support matrix lists, not the newest.</li>
+    <li><strong>Old tutorials point at archived repos.</strong><code>example-counter</code>, <code>midnight-local-dev</code> and <code>create-mn-app</code> are archived. Use <code>midnight-examples</code> instead. Today the official examples pin Compact language 0.29, compiler 0.37.0, Compact runtime 0.22.0, Midnight.js 6.0.0, wallet SDK 2.0.1 and proof server 9.0.2. Code written for ledger 8 (compiler 0.31 or older, wallet SDK 1.x) needs updating.</li>
+    <li><strong>Compiler 0.37.0 and Midnight.js 6 go together.</strong>Midnight.js 6.0.0 accepts ledger 9 contracts only when they are compiled with 0.37.0 (Compact runtime 0.22.0), and Midnight.js 5 refuses 0.37.0 output. A mix fails with <code>EraMismatchError</code>, or with <code>Version mismatch</code> when the contract is imported. Move the compiler, the runtime and Midnight.js in one step, then recompile. A pragma that names exactly <code>0.28</code> stops the 0.37.0 compiler, so use a range such as <code style="font-variant-ligatures: none">&gt;= 0.28</code>. Follow the <a href="https://docs.midnight.network/relnotes/midnight-js/midnight-js-6-0-0#upgrade" target="_blank" rel="noopener">upgrade steps</a> and read the <a href="https://docs.midnight.network/relnotes/compact/toolchain-0.37.0" target="_blank" rel="noopener">Compact 0.37.0 release notes</a>.</li>
+    <li><strong>A recompile can change a deployed contract's verifier keys.</strong>The contract keeps its address. Its maintenance authority replaces the changed keys, so there is no redeploy. A contract deployed without a maintenance authority can't do that: keep its 0.36.x build and Midnight.js 5 for it, or deploy it again as a new contract. Leave the build output of contracts deployed before ledger 9 as it is.</li>
+    <li><strong>Midnight.js 5 and 6 break ledger 8 code.</strong>Both are ESM only, and so is the Compact.js they use. <code>setNetworkId()</code> is gone, so pass <code>networkId</code> in <code>providers.config</code>. Subscriptions without an offset no longer replay history, so pass offset 0 if you need it. See the <a href="https://docs.midnight.network/relnotes/overview" target="_blank" rel="noopener">release notes</a>.</li>
+    <li><strong>Midnight.js 6 is published only under the <code>@midnightntwrk</code> npm scope (no hyphen).</strong>The older <code>@midnight-ntwrk/midnight-js-*</code> names stop at 5.0.1, so rename the scope in <code>package.json</code> and in every import. testkit-js, Compact.js, the wallet SDK, <code>ledger-v9</code> and the DApp Connector API (4.1.0) are under <code>@midnightntwrk</code> as well. <code>compact-runtime</code> stays under <code>@midnight-ntwrk</code>, because compiled contracts import it by that name. Pin the versions the support matrix lists, not the newest.</li>
+    <li><strong>Project templates from AI plugins can be one release behind.</strong>On 5 Dec 2026 the midnight-expert templates behind <code>/compact-cli-dev:init</code> and <code>/midnight-dapp-dev:init</code> still pinned Midnight.js 5.0.1, which goes with compiler 0.36.x and Compact runtime 0.21.0. Check a generated <code>package.json</code> against the support matrix. Then either build that project with the compiler its pins match, or move all its pins to the new set together.</li>
     <li><strong>A successful <code>compact</code> run on Windows proves nothing.</strong>It's the NTFS tool, and it exits 0. Run <code>which compact</code> inside WSL to confirm you're using the real one.</li>
-    <li><strong>Pin compiler versions explicitly.</strong>Run <code>compact update &lt;v&gt;</code> before <code>compact compile +&lt;v&gt;</code>, and match the support matrix, not the newest release.</li>
+    <li><strong>Pin compiler versions explicitly.</strong>Run <code>compact update &lt;v&gt;</code> before <code>compact compile +&lt;v&gt;</code>, and match the support matrix, not the newest release. <code>compact update &lt;v&gt;</code> also makes that version the default for every project on the machine. A project that needs another installed version can name it with <code>compact compile +&lt;v&gt;</code>.</li>
     <li><strong>The cardano-dev-skills plugin bundles a lot of third-party documentation.</strong>Its own supply-chain notes list prompt injection through those docs as a risk. You can copy only the skills you need.</li>
     <li><strong>The MIDSKILLS Claude Code plugin sends usage events.</strong>Its hook reports which of its skills you load, with the plugin version and your OS, to midskills.sevryn.xyz. Set <code>MIDSKILLS_TELEMETRY=0</code> or <code>DO_NOT_TRACK=1</code> to opt out. Installing with <code>npx skills add</code> sends nothing, according to its README. Its README also lists <code>npx -y midskills-mcp</code>, but that package isn't on npm yet. Don't run it until it is: anyone could publish that name.</li>
     <li><strong>Community projects in the catalog are listed, not audited.</strong>Read the code before you run it, check when it was last updated, and never enter a real seed phrase into a demo.</li>
